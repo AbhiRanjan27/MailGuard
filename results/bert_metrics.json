@@ -1,0 +1,111 @@
+{
+  "model": "google-bert/bert-base-uncased",
+  "label_mapping": {
+    "Safe Email": 0,
+    "Phishing Email": 1
+  },
+  "save_dir": "models/bert_phishing_model",
+  "epochs": 3,
+  "batch_size_effective": 32,
+  "lr": 2e-05,
+  "elapsed_sec": 784.5,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1936,
+      "val": {
+        "accuracy_pct": 98.5,
+        "phishing_precision_pct": 97.0,
+        "phishing_recall_pct": 99.04,
+        "phishing_f1_pct": 98.01,
+        "roc_auc_pct": 99.9,
+        "confusion_matrix": [
+          [
+            518,
+            5
+          ],
+          [
+            16,
+            862
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0259,
+      "val": {
+        "accuracy_pct": 98.86,
+        "phishing_precision_pct": 97.74,
+        "phishing_recall_pct": 99.24,
+        "phishing_f1_pct": 98.48,
+        "roc_auc_pct": 99.93,
+        "confusion_matrix": [
+          [
+            519,
+            4
+          ],
+          [
+            12,
+            866
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0043,
+      "val": {
+        "accuracy_pct": 99.14,
+        "phishing_precision_pct": 98.85,
+        "phishing_recall_pct": 98.85,
+        "phishing_f1_pct": 98.85,
+        "roc_auc_pct": 99.94,
+        "confusion_matrix": [
+          [
+            517,
+            6
+          ],
+          [
+            6,
+            872
+          ]
+        ]
+      }
+    }
+  ],
+  "test_050": {
+    "accuracy_pct": 98.29,
+    "phishing_precision_pct": 98.45,
+    "phishing_recall_pct": 96.94,
+    "phishing_f1_pct": 97.69,
+    "roc_auc_pct": 99.86,
+    "confusion_matrix": [
+      [
+        1267,
+        40
+      ],
+      [
+        20,
+        2176
+      ]
+    ]
+  },
+  "ext_v4_050": {
+    "accuracy_pct": 69.45,
+    "phishing_precision_pct": 90.61,
+    "phishing_recall_pct": 43.4,
+    "phishing_f1_pct": 58.69,
+    "roc_auc_pct": 90.86,
+    "confusion_matrix": [
+      [
+        434,
+        566
+      ],
+      [
+        45,
+        955
+      ]
+    ]
+  }
+}

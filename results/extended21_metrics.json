@@ -1,0 +1,76 @@
+{
+  "model": "Extended 21-Feature Multimodal CNN + BiLSTM",
+  "features_count": 21,
+  "epochs_run": 5,
+  "elapsed_sec": 327.1,
+  "save_path": "models/extended21_cnn_bilstm_model.keras",
+  "rf_baseline_path": "models/extended21_tabular_rf.pkl",
+  "multimodal_21_test_050": {
+    "accuracy_pct": 97.92,
+    "phishing_precision_pct": 97.61,
+    "phishing_recall_pct": 96.79,
+    "phishing_f1_pct": 97.2,
+    "roc_auc_pct": 99.83,
+    "confusion_matrix": [
+      [
+        1265,
+        42
+      ],
+      [
+        31,
+        2165
+      ]
+    ]
+  },
+  "multimodal_21_ext_v4_050": {
+    "accuracy_pct": 75.05,
+    "phishing_precision_pct": 76.07,
+    "phishing_recall_pct": 73.1,
+    "phishing_f1_pct": 74.55,
+    "roc_auc_pct": 82.59,
+    "confusion_matrix": [
+      [
+        731,
+        269
+      ],
+      [
+        230,
+        770
+      ]
+    ]
+  },
+  "rf_21_test_050": {
+    "accuracy_pct": 54.38,
+    "phishing_precision_pct": 44.76,
+    "phishing_recall_pct": 95.03,
+    "phishing_f1_pct": 60.85,
+    "roc_auc_pct": 64.68,
+    "confusion_matrix": [
+      [
+        1242,
+        65
+      ],
+      [
+        1533,
+        663
+      ]
+    ]
+  },
+  "rf_21_ext_v4_050": {
+    "accuracy_pct": 51.25,
+    "phishing_precision_pct": 51.21,
+    "phishing_recall_pct": 52.8,
+    "phishing_f1_pct": 51.99,
+    "roc_auc_pct": 53.2,
+    "confusion_matrix": [
+      [
+        528,
+        472
+      ],
+      [
+        503,
+        497
+      ]
+    ]
+  }
+}

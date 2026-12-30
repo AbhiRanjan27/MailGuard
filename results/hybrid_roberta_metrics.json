@@ -1,0 +1,118 @@
+{
+  "model": "FacebookAI/roberta-base + 18 Engineered Features",
+  "label_mapping": {
+    "Safe Email": 0,
+    "Phishing Email": 1
+  },
+  "save_path": "models/hybrid_roberta_model.pt",
+  "feature_clip": 10.0,
+  "epochs": 3,
+  "batch_size_effective": 32,
+  "lr_encoder": 2e-05,
+  "lr_head": 0.0001,
+  "elapsed_sec": 796.1,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.209,
+      "val": {
+        "loss": 0.0747,
+        "accuracy_pct": 98.29,
+        "phishing_precision_pct": 98.07,
+        "phishing_recall_pct": 97.32,
+        "phishing_f1_pct": 97.7,
+        "roc_auc_pct": 99.85,
+        "confusion_matrix": [
+          [
+            509,
+            14
+          ],
+          [
+            10,
+            868
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0415,
+      "val": {
+        "loss": 0.0638,
+        "accuracy_pct": 98.57,
+        "phishing_precision_pct": 97.9,
+        "phishing_recall_pct": 98.28,
+        "phishing_f1_pct": 98.09,
+        "roc_auc_pct": 99.93,
+        "confusion_matrix": [
+          [
+            514,
+            9
+          ],
+          [
+            11,
+            867
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0133,
+      "val": {
+        "loss": 0.0727,
+        "accuracy_pct": 98.64,
+        "phishing_precision_pct": 98.09,
+        "phishing_recall_pct": 98.28,
+        "phishing_f1_pct": 98.19,
+        "roc_auc_pct": 99.93,
+        "confusion_matrix": [
+          [
+            514,
+            9
+          ],
+          [
+            10,
+            868
+          ]
+        ]
+      }
+    }
+  ],
+  "test_050": {
+    "loss": 0.0754,
+    "accuracy_pct": 98.66,
+    "phishing_precision_pct": 98.46,
+    "phishing_recall_pct": 97.93,
+    "phishing_f1_pct": 98.2,
+    "roc_auc_pct": 99.89,
+    "confusion_matrix": [
+      [
+        1280,
+        27
+      ],
+      [
+        20,
+        2176
+      ]
+    ]
+  },
+  "ext_v4_050": {
+    "loss": 2.1314,
+    "accuracy_pct": 67.2,
+    "phishing_precision_pct": 96.49,
+    "phishing_recall_pct": 35.7,
+    "phishing_f1_pct": 52.12,
+    "roc_auc_pct": 85.58,
+    "confusion_matrix": [
+      [
+        357,
+        643
+      ],
+      [
+        13,
+        987
+      ]
+    ]
+  }
+}

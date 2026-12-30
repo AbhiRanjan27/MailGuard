@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailGuard — Email Security &amp; Phishing Detection</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/mailguard-favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/mailguard-favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="/assets/mailguard-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo brand-logo-img-wrap">
+          <img src="/assets/mailguard-logo.png" alt="MailGuard logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">MailGuard</div>
+          <div class="brand-sub">Email Security</div>
+        </div>
+        <button id="sidebar-close" class="icon-btn sidebar-close" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 7l9 6 9-6"/>
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="scanner" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <span>Email Scanner</span>
+        </button>
+
+        <button class="nav-item" data-view="history" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>Scan History</span>
+          <span id="nav-history-count" class="nav-badge hidden">0</span>
+        </button>
+
+        <button class="nav-item" data-view="analytics" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>
+          </svg>
+          <span>Threat Analytics</span>
+        </button>
+
+        <button class="nav-item" data-view="reports" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h6"/>
+          </svg>
+          <span>Reports</span>
+        </button>
+
+        <button class="nav-item" data-view="settings" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51.99z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="secure-card">
+          <div class="secure-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="secure-title">Stay Secure</div>
+            <div class="secure-sub">Think Before You Click</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </button>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              id="global-search"
+              type="search"
+              class="search-input"
+              placeholder="Search scans... (Ctrl + K)"
+              aria-label="Search scans"
+            />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notif-wrap">
+            <button id="notif-btn" class="icon-btn" type="button" aria-label="Recent security alerts" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span id="notif-dot" class="notif-count hidden">0</span>
+            </button>
+            <div id="notif-popover" class="popover hidden" role="menu">
+              <div class="popover-header">
+                <span>Recent Alerts</span>
+                <button id="notif-view-all" class="btn-link" type="button">View all</button>
+              </div>
+              <div id="notif-list" class="popover-body"></div>
+            </div>
+          </div>
+
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark or light theme" title="Toggle theme">
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+
+          <button id="profile-btn" class="profile-chip" type="button" data-view="settings">
+            <span id="profile-initials" class="avatar">AR</span>
+            <span id="profile-name" class="profile-name">Abhishek Ranjan</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Views -->
+      <main class="content">
+
+        <!-- 1. OVERVIEW / DASHBOARD -->
+        <section id="view-overview" class="view active">
+          <div class="hero-row">
+            <div class="hero-greet">
+              <div class="hero-shield hero-logo-wrap">
+                <img src="/assets/mailguard-logo.png" alt="MailGuard logo" class="hero-logo-img" />
+              </div>
+              <div>
+                <h1 id="welcome-heading" class="hero-title">Welcome back, Abhishek!</h1>
+                <p class="hero-sub">Your email security is our priority. Analyze suspicious messages and monitor live ML detections.</p>
+              </div>
+            </div>
+
+            <div class="hero-status-wrap">
+              <div id="system-status-card" class="status-card status-loading">
+                <div class="status-line">
+                  <span class="status-dot"></span>
+                  <span id="system-status-title">Checking System...</span>
+                </div>
+                <div id="system-status-sub" class="status-sub">Connecting to detection API</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 7l9 6 9-6"/>
+                  </svg>
+                </div>
+                <div class="kpi-label">Total Emails Analyzed</div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-val-wrap">
+                  <span id="kpi-total" class="kpi-value">0</span>
+                  <span id="kpi-total-sub" class="kpi-meta">This browser</span>
+                </div>
+                <div id="spark-total" class="sparkline" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6L9 17l-5-5"/>
+                  </svg>
+                </div>
+                <div class="kpi-label">Legitimate Detected</div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-val-wrap">
+                  <span id="kpi-safe" class="kpi-value">0</span>
+                  <span id="kpi-safe-pct" class="kpi-meta text-green">0%</span>
+                </div>
+                <div id="spark-safe" class="sparkline" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-red" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <path d="M12 9v4M12 17h.01"/>
+                  </svg>
+                </div>
+                <div class="kpi-label">Phishing Detected</div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-val-wrap">
+                  <span id="kpi-phish" class="kpi-value">0</span>
+                  <span id="kpi-phish-pct" class="kpi-meta text-red">0%</span>
+                </div>
+                <div id="spark-phish" class="sparkline" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <div class="kpi-icon kpi-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v5M12 16h.01"/>
+                  </svg>
+                </div>
+                <div class="kpi-label">Suspicious Identified</div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-val-wrap">
+                  <span id="kpi-susp" class="kpi-value">0</span>
+                  <span id="kpi-susp-pct" class="kpi-meta text-amber">0%</span>
+                </div>
+                <div id="spark-susp" class="sparkline" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overview Charts Row -->
+          <div class="overview-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h2 class="card-title">Threat Distribution</h2>
+              </div>
+              <div class="donut-layout">
+                <div id="overview-donut" class="donut-box"></div>
+                <div id="overview-donut-legend" class="legend-list"></div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h2 class="card-title">Detection Activity</h2>
+                <div class="inline-legend">
+                  <span><i class="dot dot-green"></i>Legitimate</span>
+                  <span><i class="dot dot-red"></i>Threats</span>
+                </div>
+              </div>
+              <div id="overview-activity" class="linechart-box"></div>
+            </div>
+
+            <div class="card alerts-card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Security Alerts</h2>
+                <button class="btn-link" data-view="history" type="button">View All &rarr;</button>
+              </div>
+              <div id="overview-alerts" class="alert-list"></div>
+            </div>
+          </div>
+
+          <!-- Quick Launch Banner when fresh -->
+          <div class="card quick-banner">
+            <div>
+              <div class="quick-title">Ready to inspect a suspicious email?</div>
+              <div class="quick-sub">Paste email text, raw RFC 5322 headers, or drop a <code>.eml</code> file to run your real 7-model Super-Ensemble and all 21 Table 3.4 security checks.</div>
+            </div>
+            <button class="btn btn-primary" data-view="scanner" type="button">Open Email Scanner</button>
+          </div>
+        </section>
+
+        <!-- 2. EMAIL SCANNER -->
+        <section id="view-scanner" class="view">
+          <div class="page-header">
+            <div class="page-header-left">
+              <div class="page-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="page-title">Email Scanner</h1>
+                <p class="page-sub">Paste your email content or upload an <code>.eml</code> file to analyze for phishing attempts.</p>
+              </div>
+            </div>
+
+            <div class="model-picker">
+              <label for="model-select" class="label-inline">Detection Model</label>
+              <select id="model-select" class="select">
+                <option value="super_ensemble">Super-Ensemble (All 7 Models) — 98.94%</option>
+                <option value="extended21">Extended 21-Feature CNN+BiLSTM — 97.92%</option>
+                <option value="keras_soft_voting">Keras Soft Voting (5 Models) — 98.86%</option>
+                <option value="bert">BERT (bert-base-uncased) — 98.29%</option>
+                <option value="roberta">RoBERTa (roberta-base) — 98.34%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card scanner-card">
+            <div class="scanner-top">
+              <div class="segmented" role="tablist" aria-label="Scanner input mode">
+                <button id="tab-manual" class="seg-btn active" role="tab" aria-selected="true" type="button">Manual Input</button>
+                <button id="tab-upload" class="seg-btn" role="tab" aria-selected="false" type="button">Upload .EML File</button>
+              </div>
+              <div id="mode-summary" class="mode-summary">60% Keras Soft Voting + 25% BERT + 15% RoBERTa &middot; Threshold: 0.50</div>
+            </div>
+
+            <div class="scanner-grid">
+              <!-- Left input area -->
+              <div class="scanner-main">
+                <div id="pane-manual">
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="input-from" class="field-label">From (Sender Email) <span class="muted">(optional)</span></label>
+                      <input id="input-from" type="text" class="input" placeholder="example@domain.com" autocomplete="off" />
+                    </div>
+                    <div class="field">
+                      <label for="input-subject" class="field-label">Subject <span class="muted">(optional)</span></label>
+                      <input id="input-subject" type="text" class="input" placeholder="Enter email subject..." autocomplete="off" />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <div class="field-label-row">
+                      <label for="email-input" class="field-label">Email Content / Raw RFC 5322 Headers</label>
+                      <span id="char-count" class="mono muted small">0 chars</span>
+                    </div>
+                    <textarea
+                      id="email-input"
+                      class="textarea"
+                      spellcheck="false"
+                      placeholder="Paste email body or full raw headers (From, Reply-To, Return-Path, Received, Authentication-Results, Subject, body)..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div id="pane-upload" class="hidden">
+                  <div class="upload-hint">
+                    <p>Upload a raw <code>.eml</code> (or <code>.txt</code>) email file to preserve complete RFC 5322 headers for SPF, DKIM, Reply-To mismatch, mail hop count, X-Mailer, and sender-domain checks.</p>
+                    <p class="muted small">The file is sent directly to your local backend <code>POST /api/analyze</code> endpoint and never leaves your machine.</p>
+                  </div>
+                </div>
+
+                <div class="scanner-actions">
+                  <div class="action-left">
+                    <button id="analyze-btn" class="btn btn-primary" type="button">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                      </svg>
+                      <span id="analyze-btn-text">Analyze Email</span>
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary" type="button">Clear</button>
+                  </div>
+
+                  <div class="example-links">
+                    <button id="load-phish" class="btn-link" type="button">Load Phishing Example &rarr;</button>
+                    <button id="load-safe" class="btn-link" type="button">Load Safe Example &rarr;</button>
+                  </div>
+                </div>
+
+                <div id="scanner-error" class="inline-error hidden" role="alert"></div>
+              </div>
+
+              <!-- Right drop zone -->
+              <div class="scanner-side">
+                <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Upload .eml file">
+                  <input id="eml-file" type="file" accept=".eml,.txt" class="file-input" />
+                  <div class="drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+                      <path d="M12 12v9M8 16l4-4 4 4"/>
+                    </svg>
+                  </div>
+                  <div class="drop-title">Drag &amp; drop your .EML file</div>
+                  <div class="drop-sub">or click to browse from computer</div>
+                  <div id="file-info" class="file-pill hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DETECTION RESULTS -->
+        <section id="view-results" class="view">
+          <div class="results-nav">
+            <button id="back-to-scanner" class="btn-link" type="button">&larr; Back to Scanner</button>
+            <div class="results-nav-actions">
+              <button id="open-forensics-btn" class="btn btn-secondary btn-sm" type="button">Email Forensics (21 Features)</button>
+              <button id="export-json-btn" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+            </div>
+          </div>
+
+          <h1 class="page-title" style="margin-bottom:14px;">Detection Results</h1>
+
+          <!-- Hero Verdict Card -->
+          <div id="verdict-card" class="verdict-card">
+            <div class="verdict-left">
+              <div id="verdict-icon" class="verdict-icon" aria-hidden="true"></div>
+              <div>
+                <div class="verdict-title-row">
+                  <h2 id="verdict-heading" class="verdict-heading">Awaiting Scan</h2>
+                  <span id="verdict-header-badge" class="pill">Plain Text</span>
+                </div>
+                <p id="verdict-sub" class="verdict-sub">Submit an email from the Email Scanner to inspect live ML results.</p>
+              </div>
+            </div>
+
+            <div class="risk-gauge-wrap">
+              <div id="risk-gauge" class="risk-gauge"></div>
+              <div class="risk-gauge-label">Risk Score</div>
+            </div>
+          </div>
+
+          <!-- Sender Analysis + Key Indicators -->
+          <div class="results-2col">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Sender Analysis</h2>
+                <span id="sender-status-pill" class="pill">Unknown</span>
+              </div>
+              <div class="card-body">
+                <div id="res-sender-addr" class="mono sender-domain">No sender header detected</div>
+                <div id="res-domain-status" class="muted small" style="margin:6px 0 12px;">Upload a raw .eml file or include From / Reply-To headers for domain inspection.</div>
+                <div class="auth-row">
+                  <span class="auth-label">Authentication:</span>
+                  <span id="res-spf-pill" class="auth-pill">SPF: N/A</span>
+                  <span id="res-dkim-pill" class="auth-pill">DKIM: N/A</span>
+                  <span id="res-auth-pill" class="auth-pill">Headers: N/A</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Key Indicators</h2>
+                <span id="res-flag-count" class="pill">0 flags</span>
+              </div>
+              <div id="res-indicators" class="card-body"></div>
+            </div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="card recommendation-card">
+            <div class="rec-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="rec-title">Recommendations</div>
+              <div id="res-recommendation" class="rec-body">Do not click on suspicious links or share credentials before verifying the sender through an independent channel.</div>
+            </div>
+          </div>
+
+          <!-- Group Comparison + Full Breakdown -->
+          <div class="results-2col">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Model Group Comparison</h2>
+                <span id="res-votes-pill" class="pill">0 / 0 votes</span>
+              </div>
+              <div id="res-group-bars" class="card-body bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Scan Summary</h2>
+                <span id="res-mode-pill" class="pill">Super-Ensemble</span>
+              </div>
+              <div class="card-body kv-stack">
+                <div class="kv-row"><span>ML Verdict</span><strong id="res-ml-verdict">—</strong></div>
+                <div class="kv-row"><span>Phishing Probability</span><strong id="res-phish-pct" class="mono">—</strong></div>
+                <div class="kv-row"><span>Safe Probability</span><strong id="res-safe-pct" class="mono">—</strong></div>
+                <div class="kv-row"><span>Decision Threshold</span><strong id="res-threshold" class="mono">0.50</strong></div>
+                <div class="kv-row"><span>URLs Detected</span><strong id="res-url-count" class="mono">0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">All Models — Individual Breakdown</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Runtime</th>
+                    <th>Input Features</th>
+                    <th class="num">Phishing (%)</th>
+                    <th class="num">Safe (%)</th>
+                    <th>Vote</th>
+                  </tr>
+                </thead>
+                <tbody id="res-breakdown-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. EMAIL FORENSICS (21 Table 3.4 Features) -->
+        <section id="view-forensics" class="view">
+          <div class="results-nav">
+            <button id="back-to-results" class="btn-link" type="button">&larr; Back to Detection Results</button>
+            <button id="forensics-export-btn" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+          </div>
+
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Email Forensics</h1>
+              <p class="page-sub">Detailed analysis of email headers, URLs, domain reputation, and all 21 Table 3.4 security checks.</p>
+            </div>
+            <span id="forensics-header-badge" class="pill">No Scan Selected</span>
+          </div>
+
+          <div class="forensics-top-grid">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Email Header Info</h2></div>
+              <div id="forensics-headers" class="card-body kv-stack mono"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">URL Analysis</h2></div>
+              <div id="forensics-urls" class="card-body"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Authentication Checks</h2></div>
+              <div id="forensics-auth" class="card-body auth-list"></div>
+            </div>
+
+            <div id="forensics-rec-card" class="card rec-panel">
+              <div class="card-body rec-panel-body">
+                <div class="rec-panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="rec-title">Security Recommendation</div>
+                  <div id="forensics-rec-text" class="rec-body">Avoid clicking on suspicious links and verify the sender before taking action.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-label">Table 3.4 — Complete 21-Feature Matrix</div>
+          <div class="features-3col">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Email Header Features (8)</h2></div>
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <thead><tr><th>Feature</th><th class="num">Value</th></tr></thead>
+                  <tbody id="feat-header-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">URL Analysis Features (8)</h2></div>
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <thead><tr><th>Feature</th><th class="num">Value</th></tr></thead>
+                  <tbody id="feat-url-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Domain Reputation Features (5)</h2></div>
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <thead><tr><th>Feature</th><th class="num">Value</th></tr></thead>
+                  <tbody id="feat-domain-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SCAN HISTORY -->
+        <section id="view-history" class="view">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Scan History</h1>
+              <p class="page-sub">Real scans performed in this browser, stored locally in <code>localStorage</code>.</p>
+            </div>
+
+            <div class="filter-bar">
+              <select id="history-filter" class="select" aria-label="Filter by classification">
+                <option value="all">All Classifications</option>
+                <option value="phishing">Phishing Only</option>
+                <option value="suspicious">Suspicious Only</option>
+                <option value="safe">Legitimate Only</option>
+              </select>
+              <button id="history-clear-btn" class="btn btn-secondary btn-sm" type="button">Clear History</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Sender</th>
+                    <th>Subject / Preview</th>
+                    <th>Model</th>
+                    <th>Classification</th>
+                    <th>Risk Score</th>
+                    <th>Date</th>
+                    <th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="history-summary" class="muted small">Showing 0 results</span>
+              <div class="pagination">
+                <button id="page-prev" class="btn btn-secondary btn-sm" type="button">&lsaquo; Prev</button>
+                <span id="page-indicator" class="mono small">1 / 1</span>
+                <button id="page-next" class="btn btn-secondary btn-sm" type="button">Next &rsaquo;</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. THREAT ANALYTICS -->
+        <section id="view-analytics" class="view">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Threat Analytics</h1>
+              <p class="page-sub">Insights into your scanned email threats, severity distribution, and verified ML model benchmarks.</p>
+            </div>
+            <span class="pill">Live Session Data + Model Benchmarks</span>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h2 class="card-title">Detection Trends</h2>
+                <div class="inline-legend">
+                  <span><i class="dot dot-green"></i>Legitimate</span>
+                  <span><i class="dot dot-red"></i>Threats</span>
+                </div>
+              </div>
+              <div id="analytics-trends" class="linechart-box"></div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <h2 class="card-title">Threat Severity</h2>
+              </div>
+              <div class="donut-layout">
+                <div id="analytics-severity-donut" class="donut-box"></div>
+                <div id="analytics-severity-legend" class="legend-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Top Triggered Risk Indicators</h2>
+              </div>
+              <div id="analytics-indicators" class="card-body bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Verified Model Benchmarks (From API)</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="table table-compact">
+                  <thead>
+                    <tr>
+                      <th>Model Mode</th>
+                      <th class="num">Test Acc</th>
+                      <th class="num">Phish F1</th>
+                      <th class="num">Test AUC</th>
+                      <th class="num">Ext v4 Acc</th>
+                      <th class="num">Ext v4 AUC</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-models-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. REPORTS -->
+        <section id="view-reports" class="view">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Reports</h1>
+              <p class="page-sub">Export real detection results and full scan history for documentation or review.</p>
+            </div>
+          </div>
+
+          <div class="reports-grid">
+            <div class="card report-card">
+              <div class="report-title">Full Scan History (JSON)</div>
+              <p class="report-desc">Exports every scan performed in this browser, including full ML breakdown, metadata, risk flags, and all 21 Table 3.4 features.</p>
+              <button id="report-export-json" class="btn btn-primary btn-sm" type="button">Download JSON</button>
+            </div>
+
+            <div class="card report-card">
+              <div class="report-title">Scan History Summary (CSV)</div>
+              <p class="report-desc">Clean spreadsheet-ready export with timestamp, sender, subject, model, ML verdict, risk score, and risk flag count.</p>
+              <button id="report-export-csv" class="btn btn-secondary btn-sm" type="button">Download CSV</button>
+            </div>
+
+            <div class="card report-card">
+              <div class="report-title">Printable Summary Report</div>
+              <p class="report-desc">Opens the browser print dialog formatted cleanly for saving as a PDF summary of your detections.</p>
+              <button id="report-print-btn" class="btn btn-secondary btn-sm" type="button">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Report Summary Snapshot</h2>
+            </div>
+            <div id="report-snapshot" class="card-body"></div>
+          </div>
+        </section>
+
+        <!-- 8. SETTINGS -->
+        <section id="view-settings" class="view">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-sub">Configure frontend appearance, default model selection, and local preferences.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Appearance</h2></div>
+              <div class="card-body settings-stack">
+                <div class="field">
+                  <label class="field-label">Theme Mode</label>
+                  <div class="segmented">
+                    <button id="set-theme-dark" class="seg-btn" type="button">Dark</button>
+                    <button id="set-theme-light" class="seg-btn" type="button">Light</button>
+                    <button id="set-theme-system" class="seg-btn" type="button">System</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="set-display-name" class="field-label">Display Name</label>
+                  <input id="set-display-name" type="text" class="input" placeholder="Abhishek Ranjan" />
+                  <span class="muted small">Stored locally in your browser.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Detection Defaults</h2></div>
+              <div class="card-body settings-stack">
+                <div class="field">
+                  <label for="set-default-model" class="field-label">Default Active Model</label>
+                  <select id="set-default-model" class="select">
+                    <option value="super_ensemble">Super-Ensemble (All 7 Models)</option>
+                    <option value="extended21">Extended 21-Feature CNN+BiLSTM</option>
+                    <option value="keras_soft_voting">Keras Soft Voting (5 Models)</option>
+                    <option value="bert">BERT (bert-base-uncased)</option>
+                    <option value="roberta">RoBERTa (roberta-base)</option>
+                  </select>
+                </div>
+
+                <div class="kv-stack">
+                  <div class="kv-row"><span>Backend API Status</span><strong id="set-api-status">Checking...</strong></div>
+                  <div class="kv-row"><span>Compute Device</span><strong id="set-device" class="mono">—</strong></div>
+                  <div class="kv-row"><span>Extended 21-Feature Model</span><strong id="set-ext21">—</strong></div>
+                  <div class="kv-row"><span>Decision Threshold (Backend)</span><strong id="set-threshold" class="mono">0.50</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Local Data</h2></div>
+              <div class="card-body settings-stack">
+                <p class="muted small" style="margin:0;">Scan history is stored strictly inside this browser's <code>localStorage</code>. No emails are logged to an external database.</p>
+                <div class="action-left">
+                  <button id="settings-clear-history" class="btn btn-danger-outline btn-sm" type="button">Clear All Scan History</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          Research prototype only &mdash; ML predictions do not guarantee an email is safe or malicious. Always verify unexpected senders and links independently.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

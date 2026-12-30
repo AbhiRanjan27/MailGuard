@@ -1,0 +1,4 @@
+Model,Accuracy (%),Phishing Precision (%),Phishing Recall (%),Phishing F1 (%)
+Text-only CNN + BiLSTM,97.54,95.39,98.16,96.76
+URL-only Dense Network,63.43,79.55,2.68,5.18
+Multimodal CNN + BiLSTM,98.09,98.29,96.56,97.41

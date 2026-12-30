@@ -1,0 +1,52 @@
+# Python environments and cache
+venv/
+bert_env/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets & local database
+.env
+mailguard_backend/.env
+mailguard_backend/db.sqlite3
+mailguard_backend/db.sqlite3-journal
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+
+# Dataset files (public Hugging Face dataset + large tensors)
+dataset/
+
+# Large model binaries: exclude all by default (see README / GitHub Releases / Git LFS)
+models/*
+
+# Keep primary tracked model and lightweight model metadata/artifacts
+!models/multimodal_cnn_bilstm_model.keras
+!models/optimal_threshold.json
+!models/stacking_meta_model.pkl
+!models/url_only_model.keras
+!models/extended21_tabular_rf.pkl
+
+# Keep transformer configs & tokenizers (exclude >400 MB weight shards)
+!models/bert_phishing_model/
+models/bert_phishing_model/*.safetensors
+models/bert_phishing_model/*.bin
+
+!models/roberta_phishing_model/
+models/roberta_phishing_model/*.safetensors
+models/roberta_phishing_model/*.bin
+
+# Generated prediction arrays & 18 MB raw outlier dump
+results/*.npy
+results/longest_emails.csv
